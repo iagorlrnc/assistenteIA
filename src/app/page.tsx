@@ -1,28 +1,28 @@
-"use client";
+"use client"
 
-import { useState } from "react";
-import Upload from "@/components/upload";
-import Chat from "@/components/chat";
-import { TableProperties } from "lucide-react";
+import { useState } from "react"
+import Upload from "@/components/upload"
+import Chat from "@/components/chat"
+import { TableProperties } from "lucide-react"
 
 export default function Home() {
-  const [sheetData, setSheetData] = useState<any[] | null>(null);
-  const [sheetContext, setSheetContext] = useState<string | null>(null);
-  const [fileName, setFileName] = useState<string | null>(null);
+  const [sheetData, setSheetData] = useState<any[] | null>(null)
+  const [sheetContext, setSheetContext] = useState<string | null>(null)
+  const [fileName, setFileName] = useState<string | null>(null)
 
   const handleDataParsed = (data: any[], name: string) => {
-    setSheetData(data);
-    setFileName(name);
+    setSheetData(data)
+    setFileName(name)
     // Limit to the first 1000 rows to prevent blowing up the token context
-    const limitedData = data.slice(0, 1000);
-    setSheetContext(JSON.stringify(limitedData));
-  };
+    const limitedData = data.slice(0, 1000)
+    setSheetContext(JSON.stringify(limitedData))
+  }
 
   const handleClearContext = () => {
-    setSheetData(null);
-    setSheetContext(null);
-    setFileName(null);
-  };
+    setSheetData(null)
+    setSheetContext(null)
+    setFileName(null)
+  }
 
   return (
     <div className="min-h-screen bg-background relative selection:bg-primary/30 text-foreground overflow-hidden">
@@ -37,7 +37,9 @@ export default function Home() {
           </div>
           <div>
             <h1 className="text-2xl font-bold tracking-tight">DataTalk IA</h1>
-            <p className="text-sm text-muted-foreground">Converta planilhas em conversas</p>
+            <p className="text-sm text-muted-foreground">
+              Converta planilhas em conversas
+            </p>
           </div>
         </header>
 
@@ -59,8 +61,10 @@ export default function Home() {
                 ) : (
                   <div className="p-6">
                     <div className="flex items-center justify-between mb-4">
-                      <h3 className="font-medium text-sm">Preview ({sheetData.length} linhas geradas)</h3>
-                      <button 
+                      <h3 className="font-medium text-sm">
+                        Preview ({sheetData.length} linhas geradas)
+                      </h3>
+                      <button
                         onClick={handleClearContext}
                         className="text-xs text-red-500 hover:underline"
                       >
@@ -72,7 +76,10 @@ export default function Home() {
                         <thead className="text-xs uppercase bg-card text-muted-foreground sticky top-0 shadow-sm border-b border-border">
                           <tr>
                             {Object.keys(sheetData[0] || {}).map((key, i) => (
-                              <th key={key} className="px-4 py-3 font-medium whitespace-nowrap">
+                              <th
+                                key={key}
+                                className="px-4 py-3 font-medium whitespace-nowrap"
+                              >
                                 {key}
                               </th>
                             ))}
@@ -80,9 +87,15 @@ export default function Home() {
                         </thead>
                         <tbody>
                           {sheetData.slice(0, 5).map((row, index) => (
-                            <tr key={index} className="bg-background border-b border-border last:border-0 hover:bg-card/50 transition-colors">
+                            <tr
+                              key={index}
+                              className="bg-background border-b border-border last:border-0 hover:bg-card/50 transition-colors"
+                            >
                               {Object.values(row).map((val: any, colIdx) => (
-                                <td key={colIdx} className="px-4 py-2 whitespace-nowrap max-w-[200px] truncate">
+                                <td
+                                  key={colIdx}
+                                  className="px-4 py-2 whitespace-nowrap max-w-[200px] truncate"
+                                >
                                   {val?.toString() || "-"}
                                 </td>
                               ))}
@@ -92,7 +105,8 @@ export default function Home() {
                       </table>
                       {sheetData.length > 5 && (
                         <div className="p-3 text-center text-xs text-muted-foreground bg-card/30">
-                          Exibindo as primeiras 5 linhas. As primeiras 1000 linhas foram enviadas ao contexto da IA.
+                          Exibindo as primeiras 5 linhas. As primeiras 1000
+                          linhas foram enviadas ao contexto da IA.
                         </div>
                       )}
                     </div>
@@ -104,10 +118,13 @@ export default function Home() {
 
           {/* Right Panel: Chat interface */}
           <div className="bg-card rounded-2xl shadow-sm border border-border/50 flex flex-col h-full overflow-hidden">
-            <Chat sheetContext={sheetContext} onClearContext={handleClearContext} />
+            <Chat
+              sheetContext={sheetContext}
+              onClearContext={handleClearContext}
+            />
           </div>
         </div>
       </main>
     </div>
-  );
+  )
 }
